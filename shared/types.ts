@@ -2,6 +2,7 @@ export type ModelPrice = {
   inputPerMillion: number
   outputPerMillion: number
   cachedInputPerMillion?: number
+  longPrompt?: ModelPrice & { aboveTokens: number }
 }
 
 export type Workload = {

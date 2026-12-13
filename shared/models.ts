@@ -48,4 +48,22 @@ export const MODELS: ListedModel[] = [
     },
     batchDiscount: 0.5,
   },
+  {
+    id: 'claude-haiku-5-5',
+    provider: 'Anthropic',
+    name: 'Claude Haiku 5.5',
+    tier: 1,
+    price: {
+      inputPerMillion: 0.1,
+      outputPerMillion: 0.5,
+      cachedInputPerMillion: 0.01,
+      longPrompt: {
+        aboveTokens: 100_000,
+        inputPerMillion: 0.5,
+        outputPerMillion: 2.5,
+        cachedInputPerMillion: 0.05,
+      },
+    },
+    batchDiscount: 0.5,
+  },
 ]

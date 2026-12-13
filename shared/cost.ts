@@ -12,20 +12,27 @@ export function monthlyCost(
   const totalOutputTokens =
     workload.requestsPerMonth * workload.outputTokens
 
+  // Some models charge more when a prompt is very long.
+  const isLongPrompt =
+    price.longPrompt &&
+    workload.inputTokens > price.longPrompt.aboveTokens
+
+  const rate = isLongPrompt ? price.longPrompt! : price
+
   const cachedShare = workload.cachedShare ?? 0
 
   const cachedPrice =
-  price.cachedInputPerMillion ?? price.inputPerMillion
+    rate.cachedInputPerMillion ?? rate.inputPerMillion
 
   const averageInputPrice =
-  (1 - cachedShare) * price.inputPerMillion +
-  cachedShare * cachedPrice
+    (1 - cachedShare) * rate.inputPerMillion +
+    cachedShare * cachedPrice
 
   const inputCost =
-  (totalInputTokens / ONE_MILLION) * averageInputPrice
+    (totalInputTokens / ONE_MILLION) * averageInputPrice
 
   const outputCost =
-    (totalOutputTokens / ONE_MILLION) * price.outputPerMillion
+    (totalOutputTokens / ONE_MILLION) * rate.outputPerMillion
 
   return inputCost + outputCost
 }

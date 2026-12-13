@@ -27,4 +27,23 @@ describe('monthlyCost', () => {
 
     expect(monthlyCost(workload, price)).toBe(0)
   })
+
+  it('uses the higher price for very long prompts', () => {
+    const tiered = {
+      ...price,
+      longPrompt: {
+        aboveTokens: 100_000,
+        inputPerMillion: 4,
+        outputPerMillion: 20,
+      },
+    }
+
+    const workload = {
+      requestsPerMonth: 10,
+      inputTokens: 200_000,
+      outputTokens: 1_000,
+    }
+
+    expect(monthlyCost(workload, tiered)).toBeCloseTo(8.2)
+  })
 })
