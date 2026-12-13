@@ -72,9 +72,9 @@ export const MODELS: ListedModel[] = [
     batchDiscount: 0.5,
   },
   {
-    id: 'gpt-6.2-astra',
+    id: 'gpt-6.3-astra',
     provider: 'OpenAI',
-    name: 'GPT-6.2 Astra',
+    name: 'GPT-6.3 Astra',
     tier: 3,
     price: {
       inputPerMillion: 8,
@@ -182,7 +182,6 @@ export const MODELS: ListedModel[] = [
     price: {
       inputPerMillion: 0.1,
       outputPerMillion: 0.1,
-      cachedInputPerMillion: 0.01,
     },
     batchDiscount: 0.5,
   },
