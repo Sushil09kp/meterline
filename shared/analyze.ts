@@ -1,43 +1,76 @@
 import { monthlyCost } from './cost'
 import type { Model, Tier, Workload } from './types'
 
+const ROUTED_SHARE = 0.3 // Assumed share of easy requests
+const COMMITTED_DISCOUNT = 0.2 // Meterline's flat discount
+
 export function analyzeLine(
   workload: Workload,
   current: Model,
   models: Model[],
   minTier: Tier
 ) {
-  // First calculate costs without caching.
   const uncached = { ...workload, cachedShare: 0 }
 
-  const costOf = (model: Model) =>
+  const listCost = (model: Model) =>
     monthlyCost(uncached, model.price)
 
-  // Keep only models that meet the minimum quality tier.
-  const goodEnough = [current, ...models].filter(
+  const cachedCost = (model: Model) =>
+    monthlyCost(workload, model.price)
+
+  const batchedCost = (model: Model) => {
+    const discount =
+      (workload.batchShare ?? 0) * (model.batchDiscount ?? 0)
+
+    return cachedCost(model) * (1 - discount)
+  }
+
+  const eligibleModels = [current, ...models].filter(
     (model) => model.tier >= minTier
   )
 
-  if (goodEnough.length === 0) {
+  if (eligibleModels.length === 0) {
     throw new Error('No model meets the minimum required tier')
   }
 
-  // Select the cheapest eligible model.
-  const recommended = goodEnough.reduce(
-    (best, model) =>
-      costOf(model) < costOf(best) ? model : best
-  )
+  const cheapest = (options: Model[]) =>
+    options.reduce((best, model) =>
+      listCost(model) < listCost(best) ? model : best
+    )
 
-  // Calculate caching savings using the recommended model.
-  const currentCost = costOf(current)
-  const switchedCost = costOf(recommended)
-  const finalCost = monthlyCost(workload, recommended.price)
+  // Step 1: Downgrade or route easy requests.
+  const recommended = cheapest(eligibleModels)
+  const smallModel = cheapest([current, ...models])
+
+  const isDowngrade = recommended !== current
+
+  const routedShare =
+    !isDowngrade && smallModel.tier < minTier
+      ? ROUTED_SHARE
+      : 0
+
+  const blend = (costOf: (model: Model) => number) =>
+    (1 - routedShare) * costOf(recommended) +
+    routedShare * costOf(smallModel)
+
+  // Each optimization starts from the previous bill.
+  const currentCost = listCost(current)
+  const afterModel = blend(listCost)
+  const afterCaching = blend(cachedCost)
+  const afterBatch = blend(batchedCost)
+  const finalCost = afterBatch * (1 - COMMITTED_DISCOUNT)
+
+  const modelSaving = currentCost - afterModel
 
   return {
     recommended,
+    routedShare,
     currentCost,
-    downgradeSaving: currentCost - switchedCost,
-    cachingSaving: switchedCost - finalCost,
+    downgradeSaving: isDowngrade ? modelSaving : 0,
+    routingSaving: isDowngrade ? 0 : modelSaving,
+    cachingSaving: afterModel - afterCaching,
+    batchSaving: afterCaching - afterBatch,
+    committedSaving: afterBatch - finalCost,
     finalCost,
   }
 }
