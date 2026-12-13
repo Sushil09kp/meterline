@@ -27,14 +27,13 @@ describe('model catalog', () => {
     expect(hasHostedOpenWeightProvider).toBe(true)
   })
 
-  it('has a valid batch discount when one is provided', () => {
-    for (const model of MODELS) {
-      if (model.batchDiscount !== undefined) {
-        expect(model.batchDiscount).toBeGreaterThan(0)
-        expect(model.batchDiscount).toBeLessThanOrEqual(1)
-      }
-    }
-  })
+it('has a batch discount from 0 to 1 for every model', () => {
+  for (const model of MODELS) {
+    expect(model.batchDiscount, model.name).toBeDefined()
+    expect(model.batchDiscount).toBeGreaterThanOrEqual(0)
+    expect(model.batchDiscount).toBeLessThanOrEqual(1)
+  }
+})
 
 it('has the expected model tiers for every provider', () => {
     const providers = new Set(

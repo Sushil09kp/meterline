@@ -81,6 +81,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 40,
       cachedInputPerMillion: 0.4,
     },
+    batchDiscount: 0.5,
   },
   {
     id: 'gpt-6.2-sol',
@@ -92,6 +93,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 10,
       cachedInputPerMillion: 0.1,
     },
+    batchDiscount: 0.5,
   },
   {
     id: 'gpt-6.1-terra',
@@ -103,6 +105,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 5,
       cachedInputPerMillion: 0.05,
     },
+    batchDiscount: 0.5,
   },
   {
     id: 'gpt-6-luna',
@@ -114,6 +117,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 0.5,
       cachedInputPerMillion: 0.01,
     },
+    batchDiscount: 0.5,
   },
   {
     id: 'gemini-2.5-flash-lite',
@@ -171,6 +175,7 @@ export const MODELS: ListedModel[] = [
     price: {
       inputPerMillion: 0.15,
       outputPerMillion: 0.6,
+        cachedInputPerMillion: 0.015,
     },
     batchDiscount: 0.5,
   },
@@ -182,6 +187,7 @@ export const MODELS: ListedModel[] = [
     price: {
       inputPerMillion: 0.1,
       outputPerMillion: 0.1,
+        cachedInputPerMillion: 0.01,
     },
     batchDiscount: 0.5,
   },
@@ -195,6 +201,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 3.96,
       cachedInputPerMillion: 0.044,
     },
+    batchDiscount: 0,
   },
   {
     id: 'deepseek-flash',
@@ -206,6 +213,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 1.2,
       cachedInputPerMillion: 0.006,
     },
+    batchDiscount: 0,
   },
   {
     id: 'openai-gpt-oss-120b-groq',
@@ -217,6 +225,7 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 0.71,
       cachedInputPerMillion: 0.17,
     },
+    batchDiscount: 0.5,
   },
   {
     id: 'qwen-qwen3-8-27b-groq',
@@ -227,6 +236,7 @@ export const MODELS: ListedModel[] = [
       inputPerMillion: 0.8,
       outputPerMillion: 4,
     },
+    batchDiscount: 0,
   },
   {
     id: 'openai-gpt-oss-20b-groq',
@@ -238,5 +248,6 @@ export const MODELS: ListedModel[] = [
       outputPerMillion: 0.36,
       cachedInputPerMillion: 0.09,
     },
+    batchDiscount: 0.5,
   },
 ]
