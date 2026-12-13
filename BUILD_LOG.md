@@ -33,7 +33,7 @@
 
 ## Day 2 — 2026-12-13
 
-**Hours worked:** 
+**Hours worked:** 7.5 hours
 
 **Shipped today:**
 - Set up React, TypeScript, Vite and Tailwind CSS, and pushed the project to GitHub.
