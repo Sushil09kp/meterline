@@ -28,3 +28,33 @@
 - Complete the initial frontend project setup.
 - Organize the project structure and development environment.
 - Begin implementing the core application foundation.
+
+
+
+## Day 2 — 2026-12-13
+
+**Hours worked:** 
+
+**Shipped today:**
+- Set up React, TypeScript, Vite and Tailwind CSS, and pushed the project to GitHub.
+- Added the Day 1 build log and corrected it to the required format.
+- Built the cost engine: monthly cost, model downgrade, routing, prompt caching, batch and the 20% committed discount.
+- Added long-prompt pricing for Claude Haiku 5.5.
+- Added a price list covering Anthropic, OpenAI, Google, Mistral, DeepSeek and Groq.
+- Added tests for the cost engine and price list (9 passing).
+- Set up GitHub Actions to run lint, type check and tests on every push.
+
+**Learned:**
+- Savings must be calculated step by step. Adding each discount separately counts the same money twice.
+- A test that skips missing values can pass while the data is still wrong.
+- Model prices and discount rules differ by provider and must be checked on official pages.
+
+**Stuck on:**
+- Some models had no batch discount, so their batch savings would have shown as zero. My first test did not catch it.
+- Groq does not combine batch and caching discounts, but my calculation does. Not fixed yet.
+- No customer conversation completed yet.
+
+**Tomorrow:**
+- Build the usage input form and keep its values after a page reload.
+- Deploy the first live version.
+- Message people who pay for LLM APIs and arrange conversations.
