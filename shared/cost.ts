@@ -12,8 +12,17 @@ export function monthlyCost(
   const totalOutputTokens =
     workload.requestsPerMonth * workload.outputTokens
 
+  const cachedShare = workload.cachedShare ?? 0
+
+  const cachedPrice =
+  price.cachedInputPerMillion ?? price.inputPerMillion
+
+  const averageInputPrice =
+  (1 - cachedShare) * price.inputPerMillion +
+  cachedShare * cachedPrice
+
   const inputCost =
-    (totalInputTokens / ONE_MILLION) * price.inputPerMillion
+  (totalInputTokens / ONE_MILLION) * averageInputPrice
 
   const outputCost =
     (totalOutputTokens / ONE_MILLION) * price.outputPerMillion
