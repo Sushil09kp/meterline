@@ -65,9 +65,9 @@
 
 ---
 
-# Day 3 — 2026-12-14
+## Day 3 — 2026-12-14
 
-## Hours worked: 8.2 hours
+*Hours worked:* 8.2 hours
 
 *Shipped today:*
 
