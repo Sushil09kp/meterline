@@ -1,121 +1,81 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { newLine, type FormLine } from './form'
+import { LineFields } from './components/LineFields'
+import { useSavedLines } from './useSavedLines'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [lines, setLines] = useSavedLines()
+
+  const addWorkload = () => {
+    setLines((previous) => [...previous, newLine()])
+  }
+
+  const updateWorkload = (updatedLine: FormLine) => {
+    setLines((previous) =>
+      previous.map((line) =>
+        line.id === updatedLine.id ? updatedLine : line
+      )
+    )
+  }
+
+  const removeWorkload = (id: string) => {
+    setLines((previous) =>
+      previous.filter((line) => line.id !== id)
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900">
+      <div className="mx-auto max-w-4xl">
+        <header className="mb-8">
+          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
+            Meterline
           </p>
-        </div>
+
+          <h1 className="mt-2 text-3xl font-bold">
+            LLM Cost Optimizer
+          </h1>
+
+          <p className="mt-2 text-slate-600">
+            Add your AI workloads to understand and optimize your
+            monthly API costs.
+          </p>
+        </header>
+
+        <section className="space-y-5">
+          {lines.map((line, index) => (
+            <div
+              key={line.id}
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold">
+                  Workload {index + 1}
+                </h2>
+              </div>
+
+              <LineFields
+                line={line}
+                onChange={updateWorkload}
+                onRemove={() => removeWorkload(line.id)}
+                canRemove={lines.length > 1}
+              />
+            </div>
+          ))}
+        </section>
+
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={addWorkload}
+          className="mt-6 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
         >
-          Count is {count}
+          + Add another workload
         </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <p className="mt-5 text-sm text-slate-500">
+          Your workload details are saved in this browser.
+        </p>
+      </div>
+    </main>
   )
 }
 
