@@ -2,9 +2,9 @@
 
 ## Day 1 — 2026-12-12
 
-*Hours worked:* 5.5 hours
+**Hours worked:** 5.5 hours
 
-*Shipped today:*
+**Shipped today:**
 
 - Reviewed the assignment requirements and understood the expected deliverables.
 - Researched the LLM Cost Optimizer concept and its real-world use cases.
@@ -13,17 +13,17 @@
 - Planned the initial development approach.
 - Assumption: The brief arrived on 11 December, so I count 12 December as Day 1.
 
-*Learned:*
+**Learned:**
 
 - Understood how LLM API costs depend on input tokens, output tokens and request volume.
 - Learned why model selection, prompt caching and batch pricing matter for cost optimization.
 - Understood the difference between AI-powered workload extraction and deterministic cost calculations.
 
-*Stuck on:*
+**Stuck on:**
 
 - Understanding how to compare model quality and pricing across multiple providers accurately.
 
-*Tomorrow:*
+**Tomorrow:**
 
 - Complete the initial frontend project setup.
 - Organize the project structure and development environment.
@@ -33,9 +33,9 @@
 
 ## Day 2 — 2026-12-13
 
-*Hours worked:* 7.5 hours
+**Hours worked:** 7.5 hours
 
-*Shipped today:*
+**Shipped today:**
 
 - Set up React, TypeScript, Vite and Tailwind CSS, and pushed the project to GitHub.
 - Added the Day 1 build log and corrected it to the required format.
@@ -45,19 +45,19 @@
 - Added tests for the cost engine and price list (9 passing).
 - Set up GitHub Actions to run lint, type check and tests on every push.
 
-*Learned:*
+**Learned:**
 
 - Savings must be calculated step by step. Adding each discount separately counts the same money twice.
 - A test that skips missing values can pass while the data is still wrong.
 - Model prices and discount rules differ by provider and must be checked on official pages.
 
-*Stuck on:*
+**Stuck on:**
 
 - Some models had no batch discount, so their batch savings would have shown as zero. My first test did not catch it.
 - Groq does not combine batch and caching discounts, but my calculation does. Not fixed yet.
 - No customer conversation completed yet.
 
-*Tomorrow:*
+**Tomorrow:**
 
 - Build the usage input form and keep its values after a page reload.
 - Deploy the first live version.
@@ -67,9 +67,9 @@
 
 ## Day 3 — 2026-12-14
 
-*Hours worked:* 8.2 hours
+**Hours worked:** 8.2 hours
 
-*Shipped today:*
+**Shipped today:**
 
 - Built the workload input form with support for multiple AI workloads.
 - Added fields for current model, monthly requests, input and output tokens, task type, quality requirement, repeated prompt prefix and batch eligibility.
@@ -83,16 +83,16 @@
 - Cleaned up Vite starter CSS and removed unused starter files.
 - Deployed the application to Vercel.
 
-*Deployment:*
+**Deployment:**
 
 https://meterline-eosin.vercel.app/
 
-*GitHub commits:*
+**GitHub commits:**
 
 - "feat: integrate workload optimizer and savings breakdown"
 - "fix: remove starter styles"
 
-*Learned:*
+**Learned:**
 
 - Learned how to connect a workload form to an optimization engine.
 - Understood how to persist form data using localStorage.
@@ -100,7 +100,7 @@ https://meterline-eosin.vercel.app/
 - Understood why the savings from different optimization levers must be calculated without double-counting.
 - Learned how to deploy a React application using Vercel.
 
-*Stuck on:*
+**Stuck on:**
 
 - Model names and model-level pricing still need verification against official provider documentation.
 - The frontier quality requirement needs further validation because the optimizer may recommend a model that does not satisfy the requested quality level.
@@ -108,7 +108,7 @@ https://meterline-eosin.vercel.app/
 - Backend storage, email capture, AI-powered workload extraction and shareable reports are not implemented yet.
 - Customer conversations are still pending.
 
-*Tomorrow:*
+**Tomorrow:**
 
 - Verify model names, prices, cached-input rates and batch discounts using official sources.
 - Review and fix optimizer quality-tier recommendations.
