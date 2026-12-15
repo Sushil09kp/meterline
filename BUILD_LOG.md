@@ -115,3 +115,42 @@ https://meterline-eosin.vercel.app/
 - Test caching, batch processing and savings calculations with different workloads.
 - Continue implementing the remaining assignment requirements, including backend storage, email capture and shareable reports.
 - Start customer conversations and document feedback.
+
+## Day 4 — 2026-12-15
+
+**Hours worked:** 5.2hours
+
+**Shipped today:**
+
+- Reviewed the previous optimizer issue where selecting the frontier quality requirement could recommend GPT OSS 120B hosted by Groq.
+- Changed Mistral Large 4, DeepSeek V4 Pro and GPT OSS 120B (Groq) from Tier 3 to Tier 2.
+- Updated the model catalog tests so that all three quality tiers are required only for Anthropic, OpenAI and Google.
+- Added a frontier classification test to ensure Tier 3 contains only the selected flagship models.
+- Added an optimizer regression test to ensure frontier requirements recommend a Tier 3 model.
+- Created "MODEL_TIERS.md" to document quality tier definitions, classification decisions and limitations.
+- Successfully ran all 16 tests.
+- Completed TypeScript type checking successfully.
+- Completed ESLint validation successfully.
+
+**Learned:**
+
+- Learned why quality-tier classifications need clear criteria.
+- Understood how regression tests prevent previously fixed bugs from returning.
+- Learned that product quality classifications are judgments and should not be presented as official provider rankings.
+- Understood the importance of documenting technical decisions and trade-offs.
+
+**Stuck on:**
+
+- Official model names and model-level pricing still need verification.
+- Groq caching and batch discount interaction still needs correction.
+- Results page improvements are pending.
+- AI-powered workload extraction and backend integration are not implemented yet.
+- Customer conversations are still pending.
+
+**Tomorrow:**
+
+- Improve the results dashboard with recommendation explanations and top-three model comparisons.
+- Add a savings visualization and the required savings threshold messages.
+- Continue implementing plain-English workload input.
+- Work on backend storage, lead capture and shareable reports.
+- Continue official pricing verification and customer conversations.

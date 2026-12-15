@@ -159,7 +159,7 @@ export const MODELS: ListedModel[] = [
     id: 'mistral-large-4',
     provider: 'Mistral',
     name: 'Mistral Large 4',
-    tier: 3,
+    tier: 2,
     price: {
       inputPerMillion: 0.7,
       outputPerMillion: 2.1,
@@ -193,7 +193,7 @@ export const MODELS: ListedModel[] = [
     id: 'deepseek-v4-pro',
     provider: 'DeepSeek',
     name: 'DeepSeek V4 Pro',
-    tier: 3,
+    tier: 2,
     price: {
       inputPerMillion: 1.32,
       outputPerMillion: 3.96,
@@ -217,7 +217,7 @@ export const MODELS: ListedModel[] = [
     id: 'openai-gpt-oss-120b-groq',
     provider: 'Groq',
     name: 'GPT OSS 120B (Groq)',
-    tier: 3,
+    tier: 2,
     price: {
       inputPerMillion: 0.33,
       outputPerMillion: 0.71,

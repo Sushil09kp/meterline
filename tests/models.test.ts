@@ -35,23 +35,30 @@ it('has a batch discount from 0 to 1 for every model', () => {
   }
 })
 
-it('has the expected model tiers for every provider', () => {
-    const providers = new Set(
-      MODELS.map((model) => model.provider)
-    )
+it('gives the three major labs a model in every tier', () => {
+  for (const provider of ['Anthropic', 'OpenAI', 'Google']) {
+    const tiers = MODELS
+      .filter((model) => model.provider === provider)
+      .map((model) => model.tier)
 
-    for (const provider of providers) {
-      const tiers = MODELS
-        .filter((model) => model.provider === provider)
-        .map((model) => model.tier)
+    expect(tiers, provider).toContain(3)
+    expect(tiers, provider).toContain(2)
+    expect(tiers, provider).toContain(1)
+  }
+})
 
-      expect(tiers).toContain(3)
-      expect(tiers).toContain(1)
+describe('frontier tier', () => {
+  it('is limited to the flagship models of the three major labs', () => {
+    const frontier = MODELS
+      .filter((model) => model.tier === 3)
+      .map((model) => model.id)
 
-      // DeepSeek currently has only two API models.
-      if (provider !== 'DeepSeek') {
-        expect(tiers).toContain(2)
-      }
-    }
+    expect(frontier.sort()).toEqual([
+      'claude-fable-5-2',
+      'claude-opus-5-5',
+      'gemini-4-carbon',
+      'gpt-6.3-astra',
+    ])
   })
+})
 })

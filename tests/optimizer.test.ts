@@ -50,3 +50,13 @@ describe('optimizer', () => {
     )
   })
 })
+describe('frontier requirement', () => {
+  it('never recommends a non-frontier model', () => {
+    const line = newLine()
+    line.qualityRequirement = 'frontier'
+
+    const result = optimizeLine(line)
+
+    expect(result.recommended.tier).toBe(3)
+  })
+})
