@@ -1,0 +1,77 @@
+import { MODELS } from '../shared/models'
+import { newLine, type FormLine, type QualityRequirement, type TaskType } from './form'
+
+// What we accept from the AI. Anything else is replaced with a safe value
+// and reported in `notes`, so the user can see what was guessed.
+export type ExtractedLine = Omit<FormLine, 'id'> & { notes: string[] }
+
+const MAX_WORKLOADS = 10
+const MAX_REQUESTS = 1_000_000_000
+const MAX_TOKENS = 2_000_000
+
+const TASKS: TaskType[] = [
+  'chat',
+  'classification',
+  'summarization',
+  'code-generation',
+  'rag',
+  'agentic',
+]
+const QUALITIES: QualityRequirement[] = ['frontier', 'good-enough', 'cheapest']
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+// Keeps a number inside min..max. Returns undefined if it is not a number.
+function clampNumber(value: unknown, min: number, max: number) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
+  return Math.min(Math.max(value, min), max)
+}
+
+function cleanOne(raw: unknown): ExtractedLine | null {
+  if (!isRecord(raw)) return null
+  const fields = raw
+
+  const defaults = newLine()
+  const notes: string[] = []
+
+  const model = MODELS.find((item) => item.id === fields.currentModelId)
+  if (!model) notes.push('We could not tell which model you use. Please choose it.')
+
+  function pickNumber(key: string, min: number, max: number, fallback: number, label: string) {
+    const value = clampNumber(fields[key], min, max)
+    if (value === undefined) {
+      notes.push(`${label} was not clear, so we used ${fallback}. Please check it.`)
+      return fallback
+    }
+    return Math.round(value)
+  }
+
+  const taskType = TASKS.find((task) => task === fields.taskType)
+  const quality = QUALITIES.find((item) => item === fields.qualityRequirement)
+  if (!taskType) notes.push('Task type was not clear, so we chose Chat.')
+  if (!quality) notes.push('Quality need was not clear, so we chose "Good enough".')
+
+  return {
+    currentModelId: model?.id ?? defaults.currentModelId,
+    requestsPerMonth: pickNumber('requestsPerMonth', 0, MAX_REQUESTS, defaults.requestsPerMonth, 'Requests per month'),
+    inputTokens: pickNumber('inputTokens', 0, MAX_TOKENS, defaults.inputTokens, 'Input tokens'),
+    outputTokens: pickNumber('outputTokens', 0, MAX_TOKENS, defaults.outputTokens, 'Output tokens'),
+    taskType: taskType ?? 'chat',
+    qualityRequirement: quality ?? 'good-enough',
+    repeatedPrefixPercent: pickNumber('repeatedPrefixPercent', 0, 100, 0, 'Repeated prompt share'),
+    batchEligiblePercent: pickNumber('batchEligiblePercent', 0, 100, 0, 'Batch share'),
+    notes,
+  }
+}
+
+// The AI answer is untrusted text, so we check every field before using it.
+export function cleanExtraction(raw: unknown): ExtractedLine[] {
+  if (!isRecord(raw) || !Array.isArray(raw.workloads)) return []
+
+  return raw.workloads
+    .slice(0, MAX_WORKLOADS)
+    .map(cleanOne)
+    .filter((line): line is ExtractedLine => line !== null)
+}
