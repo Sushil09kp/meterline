@@ -118,39 +118,55 @@ https://meterline-eosin.vercel.app/
 
 ## Day 4 — 2026-12-15
 
-**Hours worked:** 5.2hours
+**Hours worked:** 5.5 hours
 
 **Shipped today:**
 
-- Reviewed the previous optimizer issue where selecting the frontier quality requirement could recommend GPT OSS 120B hosted by Groq.
+- Reviewed and corrected the optimizer's frontier quality-tier classifications.
 - Changed Mistral Large 4, DeepSeek V4 Pro and GPT OSS 120B (Groq) from Tier 3 to Tier 2.
-- Updated the model catalog tests so that all three quality tiers are required only for Anthropic, OpenAI and Google.
-- Added a frontier classification test to ensure Tier 3 contains only the selected flagship models.
+- Updated model catalog tests and added frontier classification checks.
 - Added an optimizer regression test to ensure frontier requirements recommend a Tier 3 model.
-- Created "MODEL_TIERS.md" to document quality tier definitions, classification decisions and limitations.
-- Successfully ran all 16 tests.
-- Completed TypeScript type checking successfully.
-- Completed ESLint validation successfully.
+- Created "MODEL_TIERS.md" to document quality-tier definitions, classification decisions and limitations.
+- Implemented savings status logic with the required thresholds: above $1,000 monthly savings and below $50 monthly savings.
+- Added recommendation explanations to describe why a model is selected or retained.
+- Implemented top-three alternative model recommendations with estimated costs and trade-offs.
+- Built the results page with a cost overview, savings messages, workload reports and savings lever visualization.
+- Added reusable components: "SavingsMessage.tsx", "LeverChart.tsx" and "WorkloadReport.tsx".
+- Improved the optimizer integration by introducing the shared "prepareLine()" helper and "optionsForLine()".
+- Implemented AI extraction response validation in "src/extract.ts", including model validation, numerical limits, safe fallback values and explanatory notes.
+- Created "tests/extract.test.ts" with five extraction validation tests.
+- Created the initial backend folder and "api/health.ts" health-check endpoint.
+- Renamed "MODEL_TIERS.MD" to "MODEL_TIERS.md" to match the required filename.
+
+**Verification:**
+
+- All 27 tests passed.
+- TypeScript type checking passed.
+- ESLint validation passed.
+- Production build completed successfully.
 
 **Learned:**
 
-- Learned why quality-tier classifications need clear criteria.
-- Understood how regression tests prevent previously fixed bugs from returning.
-- Learned that product quality classifications are judgments and should not be presented as official provider rankings.
-- Understood the importance of documenting technical decisions and trade-offs.
+- Learned how to build a results page that explains optimization decisions instead of showing only cost numbers.
+- Understood how savings thresholds can guide users towards the appropriate next action.
+- Learned why AI-generated data needs validation before being used by the application.
+- Understood the purpose of backend health-check endpoints and the separation between frontend and backend responsibilities.
+- Learned how to write regression tests for quality-tier recommendations and extraction validation.
 
 **Stuck on:**
 
 - Official model names and model-level pricing still need verification.
-- Groq caching and batch discount interaction still needs correction.
-- Results page improvements are pending.
-- AI-powered workload extraction and backend integration are not implemented yet.
-- Customer conversations are still pending.
+- Groq caching and batch discount interaction still needs correction and testing.
+- The AI extraction validator is implemented, but actual AI API integration is not connected yet.
+- Backend TypeScript configuration and actual health endpoint deployment still need verification.
+- Database storage, email capture and shareable reports are not implemented yet.
+- Customer conversations are still pending and need genuine feedback from real users.
 
 **Tomorrow:**
 
-- Improve the results dashboard with recommendation explanations and top-three model comparisons.
-- Add a savings visualization and the required savings threshold messages.
-- Continue implementing plain-English workload input.
-- Work on backend storage, lead capture and shareable reports.
-- Continue official pricing verification and customer conversations.
+- Verify the backend TypeScript configuration and test the health endpoint.
+- Implement a secure AI workload extraction API with a manual form fallback.
+- Add a review screen that clearly identifies inferred or uncertain values.
+- Begin database integration and report-saving functionality.
+- Continue pricing verification and discount calculation testing.
+- Start and document genuine customer conversations.
