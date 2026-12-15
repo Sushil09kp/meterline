@@ -29,7 +29,7 @@ export function LineFields({
   return (
     <fieldset className="space-y-5">
       <legend className="mb-4 text-lg font-semibold text-slate-800">
-        Workload details
+        Configure workload inputs
       </legend>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

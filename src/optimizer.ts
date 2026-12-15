@@ -1,5 +1,6 @@
 import { MODELS } from '../shared/models'
 import { analyzeLine } from '../shared/analyze'
+import { topOptions } from '../shared/report'
 import type { Tier } from '../shared/types'
 import type { FormLine } from './form'
 
@@ -9,12 +10,11 @@ const QUALITY_TO_TIER: Record<FormLine['qualityRequirement'], Tier> = {
   cheapest: 1,
 }
 
-export function optimizeLine(line: FormLine) {
-  const currentModel = MODELS.find(
-    (model) => model.id === line.currentModelId
-  )
+// Turns what the user typed into the shapes the engine expects.
+function prepareLine(line: FormLine) {
+  const current = MODELS.find((model) => model.id === line.currentModelId)
 
-  if (!currentModel) {
+  if (!current) {
     throw new Error('Selected model was not found')
   }
 
@@ -26,12 +26,17 @@ export function optimizeLine(line: FormLine) {
     batchShare: line.batchEligiblePercent / 100,
   }
 
-  const minTier = QUALITY_TO_TIER[line.qualityRequirement]
+  return { current, workload, minTier: QUALITY_TO_TIER[line.qualityRequirement] }
+}
 
-  return analyzeLine(
-    workload,
-    currentModel,
-    MODELS,
-    minTier
-  )
+export function optimizeLine(line: FormLine) {
+  const { current, workload, minTier } = prepareLine(line)
+
+  return analyzeLine(workload, current, MODELS, minTier)
+}
+
+export function optionsForLine(line: FormLine) {
+  const { current, workload, minTier } = prepareLine(line)
+
+  return topOptions(workload, current, MODELS, minTier)
 }

@@ -2,6 +2,10 @@ import { newLine, type FormLine } from './form'
 import { LineFields } from './components/LineFields'
 import { useSavedLines } from './useSavedLines'
 import { optimizeLine } from './optimizer'
+import { savingsStatus } from '../shared/report'
+import { LeverChart } from './components/LeverChart'
+import { SavingsMessage } from './components/SavingsMessage'
+import { WorkloadReport } from './components/WorkloadReport'
 
 const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -31,6 +35,18 @@ function App() {
     currentMonthlyCost - optimizedMonthlyCost
 
   const yearlySavings = monthlySavings * 12
+  const formatMoney = (value: number) => currency.format(value)
+
+  const sumOf = (pick: (result: (typeof results)[number]['result']) => number) =>
+    results.reduce((total, item) => total + pick(item.result), 0)
+
+  const levers = [
+    { label: 'Model switch', value: sumOf((r) => r.downgradeSaving) },
+    { label: 'Smart routing', value: sumOf((r) => r.routingSaving) },
+    { label: 'Caching', value: sumOf((r) => r.cachingSaving) },
+    { label: 'Batch processing', value: sumOf((r) => r.batchSaving) },
+    { label: 'Meterline discount (20%)', value: sumOf((r) => r.committedSaving) },
+  ]
 
   const addWorkload = () => {
     setLines((previous) => [...previous, newLine()])
@@ -110,89 +126,32 @@ function App() {
               </p>
             </div>
 
-            <p className="mt-3 text-sm text-stone-500">
-              Includes Meterline's discount, assumed to be a flat 20% off.
-            </p>
           </div>
+
+          <p className="mt-3 text-sm text-slate-500">
+            Includes Meterline's discount, assumed to be a flat 20% off.
+          </p>
         </section>
 
+        <SavingsMessage
+          status={savingsStatus(monthlySavings)}
+          monthlySavings={monthlySavings}
+          formatMoney={formatMoney}
+        />
+
+        <LeverChart levers={levers} formatMoney={formatMoney} />
+
         <section className="mb-8 space-y-4">
-          <h2 className="text-xl font-bold">
-            Optimization Recommendations
-          </h2>
+          <h2 className="text-xl font-bold">Recommendations</h2>
 
           {results.map(({ line, result }, index) => (
-            <div
+            <WorkloadReport
               key={line.id}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <h3 className="font-semibold">
-                Workload {index + 1}
-              </h3>
-
-              <p className="mt-2 text-sm text-slate-500">
-                Recommended Model
-              </p>
-
-              <p className="font-semibold text-blue-700">
-                {result.recommended.name}
-              </p>
-
-              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <p className="text-slate-500">Current cost</p>
-                  <p className="font-semibold">
-                    {currency.format(result.currentCost)}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-slate-500">Optimized cost</p>
-                  <p className="font-semibold">
-                    {currency.format(result.finalCost)}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-5 border-t border-slate-200 pt-4">
-                <h4 className="mb-3 font-semibold">
-                  Savings Breakdown
-                </h4>
-
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span>Model selection</span>
-                    <span>{currency.format(result.downgradeSaving)}</span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Smart routing</span>
-                    <span>{currency.format(result.routingSaving)}</span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Caching</span>
-                    <span>{currency.format(result.cachingSaving)}</span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Batch processing</span>
-                    <span>{currency.format(result.batchSaving)}</span>
-                  </div>
-
-                  <div className="flex justify-between">
-                    <span>Meterline discount (20%)</span>
-                    <span>{currency.format(result.committedSaving)}</span>
-                  </div>
-
-                  <div className="flex justify-between border-t border-slate-200 pt-3 font-bold">
-                    <span>Total monthly savings</span>
-                    <span className="text-green-600">
-                      {currency.format(result.currentCost - result.finalCost)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+              index={index}
+              line={line}
+              result={result}
+              formatMoney={formatMoney}
+            />
           ))}
         </section>
 
