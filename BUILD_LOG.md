@@ -2,7 +2,7 @@
 
 ## Day 1 — 2026-12-12
 
-**Hours worked:** 5.5 hours
+**Hours worked:** 5.5 
 
 **Shipped today:**
 
@@ -33,7 +33,7 @@
 
 ## Day 2 — 2026-12-13
 
-**Hours worked:** 7.5 hours
+**Hours worked:** 7.5
 
 **Shipped today:**
 
@@ -67,7 +67,7 @@
 
 ## Day 3 — 2026-12-14
 
-**Hours worked:** 8.2 hours
+**Hours worked:** 8.2 
 
 **Shipped today:**
 
@@ -118,7 +118,7 @@ https://meterline-eosin.vercel.app/
 
 ## Day 4 — 2026-12-15
 
-**Hours worked:** 5.5 hours
+**Hours worked:** 5.5 
 
 **Shipped today:**
 
@@ -174,7 +174,7 @@ https://meterline-eosin.vercel.app/
 
 ## Day 5 — 2026-12-16
 
-**Hours worked:** 9 hours
+**Hours worked:** 9 
 
 **Shipped today:**
 
