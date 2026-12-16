@@ -1,4 +1,6 @@
-import { newLine, type FormLine } from './form'
+import { useState } from 'react'
+import { newLine, isUntouched, type FormLine } from './form'
+import { AIInput } from './components/AIInput'
 import { LineFields } from './components/LineFields'
 import { useSavedLines } from './useSavedLines'
 import { optimizeLine } from './optimizer'
@@ -6,7 +8,7 @@ import { savingsStatus } from '../shared/report'
 import { LeverChart } from './components/LeverChart'
 import { SavingsMessage } from './components/SavingsMessage'
 import { WorkloadReport } from './components/WorkloadReport'
-import { AIInput } from './components/AIInput'
+import { ReviewNotes } from './components/ReviewNotes'
 import type { ExtractedLine } from './extract'
 
 const currency = new Intl.NumberFormat('en-US', {
@@ -17,14 +19,26 @@ const currency = new Intl.NumberFormat('en-US', {
 
 function App() {
   const [lines, setLines] = useSavedLines()
+  const [reviewNotes, setReviewNotes] = useState<string[]>([])
   const handleExtract = (extracted: ExtractedLine[]) => {
+  const newLines: FormLine[] = extracted.map((item) => ({
+    id: crypto.randomUUID(),
+    currentModelId: item.currentModelId,
+    requestsPerMonth: item.requestsPerMonth,
+    inputTokens: item.inputTokens,
+    outputTokens: item.outputTokens,
+    taskType: item.taskType,
+    qualityRequirement: item.qualityRequirement,
+    repeatedPrefixPercent: item.repeatedPrefixPercent,
+    batchEligiblePercent: item.batchEligiblePercent,
+  }))
+
   setLines((previous) => [
-    ...previous,
-    ...extracted.map((line) => ({
-      ...line,
-      id: crypto.randomUUID(),
-    })),
+    ...previous.filter((line) => !isUntouched(line)),
+    ...newLines,
   ])
+
+  setReviewNotes(extracted.flatMap((item) => item.notes))
 }
 
   const results = lines.map((line) => ({
@@ -96,6 +110,10 @@ function App() {
         </header>
 
         <AIInput onExtract={handleExtract} />
+        <ReviewNotes
+          notes={reviewNotes}
+          onDismiss={() => setReviewNotes([])}
+        />
 
         <section className="mb-8">
           <h2 className="mb-4 text-xl font-bold">

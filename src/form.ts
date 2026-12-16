@@ -15,6 +15,7 @@ export type QualityRequirement =
 
 export type FormLine = {
   id: string
+  isStarter?: boolean
   currentModelId: string
   requestsPerMonth: number
   inputTokens: number
@@ -40,9 +41,10 @@ export const QUALITY_OPTIONS = [
   { value: 'cheapest', label: 'Cheapest that works' },
 ] as const
 
-export function newLine(): FormLine {
+export function newLine(isStarter = false): FormLine {
   return {
     id: crypto.randomUUID(),
+    isStarter,
     currentModelId: MODELS[0]?.id ?? '',
     requestsPerMonth: 10000,
     inputTokens: 1000,
@@ -52,4 +54,16 @@ export function newLine(): FormLine {
     repeatedPrefixPercent: 0,
     batchEligiblePercent: 0,
   }
+}
+
+// Only the original, unchanged starter line can be replaced.
+export function isUntouched(line: FormLine): boolean {
+  if (line.isStarter !== true) return false
+
+  const fresh = newLine(true)
+  const keys = Object.keys(fresh).filter(
+    (key) => key !== 'id' && key !== 'isStarter'
+  ) as (keyof FormLine)[]
+
+  return keys.every((key) => line[key] === fresh[key])
 }

@@ -11,6 +11,7 @@ function isValidLine(line: unknown): line is FormLine {
   const item = line as Record<string, unknown>
 
   return (
+    (!('isStarter' in item) || typeof item.isStarter === 'boolean') &&
     typeof item.id === 'string' &&
     typeof item.currentModelId === 'string' &&
     typeof item.requestsPerMonth === 'number' &&
@@ -58,7 +59,7 @@ function loadLines(): FormLine[] {
     // Invalid or unavailable saved data.
   }
 
-  return [newLine()]
+  return [newLine(true)]
 }
 
 export function useSavedLines() {
