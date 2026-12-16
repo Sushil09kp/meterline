@@ -53,7 +53,7 @@ export function LineFields({
         <NumberField
           label="Requests per month"
           value={line.requestsPerMonth}
-          min={1}
+          min={0}
           onChange={(value) =>
             update({ requestsPerMonth: value })
           }

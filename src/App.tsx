@@ -6,6 +6,8 @@ import { savingsStatus } from '../shared/report'
 import { LeverChart } from './components/LeverChart'
 import { SavingsMessage } from './components/SavingsMessage'
 import { WorkloadReport } from './components/WorkloadReport'
+import { AIInput } from './components/AIInput'
+import type { ExtractedLine } from './extract'
 
 const currency = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -15,6 +17,15 @@ const currency = new Intl.NumberFormat('en-US', {
 
 function App() {
   const [lines, setLines] = useSavedLines()
+  const handleExtract = (extracted: ExtractedLine[]) => {
+  setLines((previous) => [
+    ...previous,
+    ...extracted.map((line) => ({
+      ...line,
+      id: crypto.randomUUID(),
+    })),
+  ])
+}
 
   const results = lines.map((line) => ({
     line,
@@ -83,6 +94,8 @@ function App() {
             monthly API costs.
           </p>
         </header>
+
+        <AIInput onExtract={handleExtract} />
 
         <section className="mb-8">
           <h2 className="mb-4 text-xl font-bold">

@@ -15,7 +15,7 @@ function isValidLine(line: unknown): line is FormLine {
     typeof item.currentModelId === 'string' &&
     typeof item.requestsPerMonth === 'number' &&
     Number.isFinite(item.requestsPerMonth) &&
-    item.requestsPerMonth >= 1 &&
+    item.requestsPerMonth >= 0 &&
     typeof item.inputTokens === 'number' &&
     Number.isFinite(item.inputTokens) &&
     item.inputTokens >= 0 &&
