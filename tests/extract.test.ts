@@ -48,4 +48,23 @@ describe('cleanExtraction', () => {
     expect(cleanExtraction({ workloads: 'no' })).toEqual([])
     expect(cleanExtraction({ workloads: Array(50).fill(good) })).toHaveLength(10)
   })
+
+  it('marks values the AI estimated so the user can review them', () => {
+    const [line] = cleanExtraction({
+      workloads: [{ ...good, inputTokens: 300, inferred: ['inputTokens', 'nonsense'] }],
+    })
+
+    expect(line.inputTokens).toBe(300)
+    expect(line.inferredFields).toEqual(['inputTokens'])
+    expect(line.notes.join(' ')).toContain('estimated by the AI')
+  })
+
+  it('gives one note per field, even if the AI also marked it as estimated', () => {
+    const [line] = cleanExtraction({
+      workloads: [{ ...good, inputTokens: null, inferred: ['inputTokens'] }],
+    })
+    const about = line.notes.filter((note) => note.startsWith('Input tokens'))
+
+    expect(about).toHaveLength(1)
+  })
 })

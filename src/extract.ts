@@ -67,6 +67,12 @@ function cleanOne(raw: unknown): ExtractedLine | null {
     return Math.round(value)
   }
 
+  const requestsPerMonth = pickNumber('requestsPerMonth', 0, MAX_REQUESTS, defaults.requestsPerMonth, 'Requests per month')
+  const inputTokens = pickNumber('inputTokens', 0, MAX_TOKENS, defaults.inputTokens, 'Input tokens')
+  const outputTokens = pickNumber('outputTokens', 0, MAX_TOKENS, defaults.outputTokens, 'Output tokens')
+  const repeatedPrefixPercent = pickNumber('repeatedPrefixPercent', 0, 100, 0, 'Repeated prompt share')
+  const batchEligiblePercent = pickNumber('batchEligiblePercent', 0, 100, 0, 'Batch share')
+
   const taskType = TASKS.find((task) => task === fields.taskType)
   const quality = QUALITIES.find((item) => item === fields.qualityRequirement)
   if (!taskType) {
@@ -89,13 +95,13 @@ function cleanOne(raw: unknown): ExtractedLine | null {
 
   return {
     currentModelId: model?.id ?? defaults.currentModelId,
-    requestsPerMonth: pickNumber('requestsPerMonth', 0, MAX_REQUESTS, defaults.requestsPerMonth, 'Requests per month'),
-    inputTokens: pickNumber('inputTokens', 0, MAX_TOKENS, defaults.inputTokens, 'Input tokens'),
-    outputTokens: pickNumber('outputTokens', 0, MAX_TOKENS, defaults.outputTokens, 'Output tokens'),
+    requestsPerMonth,
+    inputTokens,
+    outputTokens,
     taskType: taskType ?? 'chat',
     qualityRequirement: quality ?? 'good-enough',
-    repeatedPrefixPercent: pickNumber('repeatedPrefixPercent', 0, 100, 0, 'Repeated prompt share'),
-    batchEligiblePercent: pickNumber('batchEligiblePercent', 0, 100, 0, 'Batch share'),
+    repeatedPrefixPercent,
+    batchEligiblePercent,
     notes,
     inferredFields: [...flagged],
   }
