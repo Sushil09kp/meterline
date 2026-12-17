@@ -1,4 +1,4 @@
-import { monthlyCost } from './cost'
+import { monthlyCost } from './cost.js'
 import type { analyzeLine } from './analyze'
 import type { Model, Tier, Workload } from './types'
 

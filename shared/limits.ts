@@ -1,5 +1,6 @@
 export const LIMITS = {
   extract: { perVisitor: 8, sitewide: 80 },
+  report: { perVisitor: 20, sitewide: 1000 },
   lead: { perVisitor: 5, sitewide: 200 },
 } as const
 

@@ -1,4 +1,4 @@
-import { monthlyCost } from './cost'
+import { monthlyCost } from './cost.js'
 import type { Model, Tier, Workload } from './types'
 
 const ROUTED_SHARE = 0.3 

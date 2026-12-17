@@ -9,6 +9,7 @@ import { LeverChart } from './components/LeverChart'
 import { SavingsMessage } from './components/SavingsMessage'
 import { WorkloadReport } from './components/WorkloadReport'
 import { ReviewNotes } from './components/ReviewNotes'
+import { SaveReport } from './components/SaveReport'
 import type { ExtractedLine } from './extract'
 
 const currency = new Intl.NumberFormat('en-US', {
@@ -185,6 +186,8 @@ function App() {
             />
           ))}
         </section>
+
+        <SaveReport lines={lines} />
 
         <section className="space-y-5">
           <h2 className="text-xl font-bold">

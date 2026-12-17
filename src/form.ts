@@ -1,29 +1,25 @@
 import { MODELS } from '../shared/models'
+import type { QualityRequirement, SavedLine, TaskType } from '../shared/summary'
 
-export type TaskType =
-  | 'chat'
-  | 'classification'
-  | 'summarization'
-  | 'code-generation'
-  | 'rag'
-  | 'agentic'
+export type { QualityRequirement, TaskType }
 
-export type QualityRequirement =
-  | 'frontier'
-  | 'good-enough'
-  | 'cheapest'
-
-export type FormLine = {
+export type FormLine = SavedLine & {
   id: string
   isStarter?: boolean
-  currentModelId: string
-  requestsPerMonth: number
-  inputTokens: number
-  outputTokens: number
-  taskType: TaskType
-  qualityRequirement: QualityRequirement
-  repeatedPrefixPercent: number
-  batchEligiblePercent: number
+}
+
+// The part of a line that is saved and shared. The id and starter flag stay in the browser.
+export function toSavedLine(line: FormLine): SavedLine {
+  return {
+    currentModelId: line.currentModelId,
+    requestsPerMonth: line.requestsPerMonth,
+    inputTokens: line.inputTokens,
+    outputTokens: line.outputTokens,
+    taskType: line.taskType,
+    qualityRequirement: line.qualityRequirement,
+    repeatedPrefixPercent: line.repeatedPrefixPercent,
+    batchEligiblePercent: line.batchEligiblePercent,
+  }
 }
 
 export const TASK_OPTIONS = [
