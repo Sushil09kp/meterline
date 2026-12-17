@@ -222,3 +222,10 @@ https://meterline-eosin.vercel.app/
 - Begin database integration and report-saving functionality.
 - Continue implementing shareable reports and email capture.
 - Complete documentation, screenshots and demo preparation.
+
+## Day 6 — 2026-12-17
+**Hours worked:** 8
+**Shipped today:** Database, rate limits, report saving and share links, cost analysis fixes, project documentation. 79 tests and production build passed.
+**Learned:** Savings must be recalculated on the server, and share URLs should not trust request headers.
+**Stuck on:** A share page test expected a placeholder domain after I fixed the canonical URL. Customer interviews, routing, committed-capacity discount, lead capture, email, OG image, demo video and Lighthouse checks are pending.
+**Tomorrow:** Today was the final day of the assignment. I plan to keep building this into a stronger LLM project: routing and committed-capacity savings, lead capture and email, a generated Open Graph image, a better intake evaluated on real example inputs, and real user interviews.
