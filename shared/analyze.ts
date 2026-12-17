@@ -1,8 +1,8 @@
 import { monthlyCost } from './cost'
 import type { Model, Tier, Workload } from './types'
 
-const ROUTED_SHARE = 0.3 // Assumed share of easy requests
-const COMMITTED_DISCOUNT = 0.2 // Meterline's flat discount
+const ROUTED_SHARE = 0.3 
+const COMMITTED_DISCOUNT = 0.2 
 
 export function analyzeLine(
   workload: Workload,
@@ -38,7 +38,6 @@ export function analyzeLine(
       listCost(model) < listCost(best) ? model : best
     )
 
-  // Step 1: Downgrade or route easy requests.
   const recommended = cheapest(eligibleModels)
   const smallModel = cheapest([current, ...models])
 
@@ -53,7 +52,6 @@ export function analyzeLine(
     (1 - routedShare) * costOf(recommended) +
     routedShare * costOf(smallModel)
 
-  // Each optimization starts from the previous bill.
   const currentCost = listCost(current)
   const afterModel = blend(listCost)
   const afterCaching = blend(cachedCost)

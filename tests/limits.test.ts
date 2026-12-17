@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LIMITS } from '../shared/limits'
 import { checkQuota, visitorId } from '../server/limits'
 
-// A fake database: it counts how many times each key was used.
 const counts = new Map<string, number>()
 let broken = false
 

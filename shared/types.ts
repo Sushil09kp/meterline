@@ -10,7 +10,7 @@ export type Workload = {
   inputTokens: number
   outputTokens: number
   cachedShare?: number
-  batchShare?: number // 0 to 1
+  batchShare?: number
 }
 
 export type Tier = 1 | 2 | 3

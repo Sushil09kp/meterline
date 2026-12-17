@@ -56,7 +56,6 @@ export function newLine(isStarter = false): FormLine {
   }
 }
 
-// Only the original, unchanged starter line can be replaced.
 export function isUntouched(line: FormLine): boolean {
   if (line.isStarter !== true) return false
 

@@ -1,11 +1,8 @@
 import { MODELS } from '../shared/models'
 import { newLine, type FormLine, type QualityRequirement, type TaskType } from './form'
 
-// What we accept from the AI. Anything else is replaced with a safe value
-// and reported in `notes`, so the user can see what was guessed.
 export type ExtractedLine = Omit<FormLine, 'id'> & {
   notes: string[]
-  // Fields the user should double check: guessed by the AI or replaced by us.
   inferredFields: string[]
 }
 
@@ -37,7 +34,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-// Keeps a number inside min..max. Returns undefined if it is not a number.
 function clampNumber(value: unknown, min: number, max: number) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return undefined
   return Math.min(Math.max(value, min), max)
@@ -84,7 +80,6 @@ function cleanOne(raw: unknown): ExtractedLine | null {
     flagged.add('qualityRequirement')
   }
 
-  // Values the AI says it estimated, not read from the text.
   const estimated = Array.isArray(fields.inferred) ? fields.inferred : []
   for (const key of estimated) {
     if (typeof key === 'string' && key in LABELS && !flagged.has(key)) {
@@ -107,7 +102,6 @@ function cleanOne(raw: unknown): ExtractedLine | null {
   }
 }
 
-// The AI answer is untrusted text, so we check every field before using it.
 export function cleanExtraction(raw: unknown): ExtractedLine[] {
   if (!isRecord(raw) || !Array.isArray(raw.workloads)) return []
 

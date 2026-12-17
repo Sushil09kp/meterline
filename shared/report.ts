@@ -20,7 +20,7 @@ const TIER_NAMES: Record<Tier, string> = {
   3: 'frontier',
 }
 
-// One plain sentence that says why we recommend what we recommend.
+
 export function explainChoice(current: Model, result: LineResult): string {
   if (result.routingSaving > 0) {
     const share = Math.round(result.routedShare * 100)
@@ -44,7 +44,7 @@ function tradeOff(current: Model, option: Model): string {
   return 'A higher tier than you use today.'
 }
 
-// The three cheapest models that meet the quality requirement, at list price.
+
 export function topOptions(
   workload: Workload,
   current: Model,

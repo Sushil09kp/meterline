@@ -15,7 +15,6 @@ export default {
       return reply({ ok: false, message: 'Method not allowed.' }, 405)
     }
 
-    // The key lives only in the server's environment, never in the browser.
     const apiKey = process.env.GROQ_API_KEY
     if (!apiKey) {
       return reply({ ok: false, message: 'AI input is off right now. Please use the form.' }, 503)
@@ -32,7 +31,6 @@ export default {
     const problem = checkInput(text)
     if (problem) return reply({ ok: false, message: problem }, 400)
 
-    // Cheap checks come first. This one costs a database call, so it comes last.
     const quota = await checkQuota(request, 'extract')
     if (quota !== 'ok') {
       const status = quota === 'unavailable' ? 503 : 429

@@ -12,7 +12,6 @@ export function monthlyCost(
   const totalOutputTokens =
     workload.requestsPerMonth * workload.outputTokens
 
-  // Some models charge more when a prompt is very long.
   const isLongPrompt =
     price.longPrompt &&
     workload.inputTokens > price.longPrompt.aboveTokens

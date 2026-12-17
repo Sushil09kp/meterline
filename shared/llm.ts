@@ -14,8 +14,6 @@ const FIELDS = [
   'batchEligiblePercent',
 ] as const
 
-// Strict mode needs every property listed in `required`, so unknown values
-// are sent as null instead of being left out.
 const nullableNumber = { type: ['number', 'null'] }
 
 export const SCHEMA = {
@@ -93,8 +91,6 @@ export function buildRequest(text: string) {
   }
 }
 
-// Reads the model's answer out of the provider's response. Returns null if
-// anything about it is wrong, so the caller can fall back to the manual form.
 export function parseReply(reply: unknown): { workloads: unknown[] } | null {
   const content = (reply as { choices?: { message?: { content?: unknown } }[] } | null)
     ?.choices?.[0]?.message?.content

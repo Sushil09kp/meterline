@@ -1,5 +1,3 @@
-// Daily limits. They keep the LLM key far below the $5 a day the brief allows.
-// Groq's free plan also stops at 100 requests a day, so the site-wide cap is lower.
 export const LIMITS = {
   extract: { perVisitor: 8, sitewide: 80 },
   lead: { perVisitor: 5, sitewide: 200 },
