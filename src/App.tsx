@@ -71,7 +71,7 @@ function App() {
     { label: 'Smart routing', value: sumOf((r) => r.routingSaving) },
     { label: 'Caching', value: sumOf((r) => r.cachingSaving) },
     { label: 'Batch processing', value: sumOf((r) => r.batchSaving) },
-    { label: 'Meterline discount (20%)', value: sumOf((r) => r.committedSaving) },
+    { label: 'Committed-use discount', value: sumOf((r) => r.committedSaving) },
   ]
 
   const addWorkload = () => {
@@ -161,7 +161,7 @@ function App() {
           </div>
 
           <p className="mt-3 text-sm text-slate-500">
-            Includes Meterline's discount, assumed to be a flat 20% off.
+            Savings are estimated from eligible model switching, prompt caching and batch processing. No unverified contract discount is included.
           </p>
         </section>
 

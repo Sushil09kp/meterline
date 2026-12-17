@@ -1,22 +1,22 @@
 import { monthlyCost } from './cost.js'
 import type { Model, Tier, Workload } from './types'
 
-const ROUTED_SHARE = 0.3 
-const COMMITTED_DISCOUNT = 0.2 
-
 export function analyzeLine(
   workload: Workload,
   current: Model,
   models: Model[],
   minTier: Tier
 ) {
+
   const uncached = { ...workload, cachedShare: 0 }
 
   const listCost = (model: Model) =>
     monthlyCost(uncached, model.price)
 
+
   const cachedCost = (model: Model) =>
     monthlyCost(workload, model.price)
+
 
   const batchedCost = (model: Model) => {
     const discount =
@@ -24,6 +24,7 @@ export function analyzeLine(
 
     return cachedCost(model) * (1 - discount)
   }
+
 
   const eligibleModels = [current, ...models].filter(
     (model) => model.tier >= minTier
@@ -39,24 +40,18 @@ export function analyzeLine(
     )
 
   const recommended = cheapest(eligibleModels)
-  const smallModel = cheapest([current, ...models])
+  const modelChanged = recommended !== current
 
-  const isDowngrade = recommended !== current
 
-  const routedShare =
-    !isDowngrade && smallModel.tier < minTier
-      ? ROUTED_SHARE
-      : 0
-
-  const blend = (costOf: (model: Model) => number) =>
-    (1 - routedShare) * costOf(recommended) +
-    routedShare * costOf(smallModel)
+  const routedShare = 0
 
   const currentCost = listCost(current)
-  const afterModel = blend(listCost)
-  const afterCaching = blend(cachedCost)
-  const afterBatch = blend(batchedCost)
-  const finalCost = afterBatch * (1 - COMMITTED_DISCOUNT)
+  const afterModel = listCost(recommended)
+  const afterCaching = cachedCost(recommended)
+  const afterBatch = batchedCost(recommended)
+
+
+  const finalCost = afterBatch
 
   const modelSaving = currentCost - afterModel
 
@@ -64,11 +59,11 @@ export function analyzeLine(
     recommended,
     routedShare,
     currentCost,
-    downgradeSaving: isDowngrade ? modelSaving : 0,
-    routingSaving: isDowngrade ? 0 : modelSaving,
+    downgradeSaving: modelChanged ? modelSaving : 0,
+    routingSaving: 0,
     cachingSaving: afterModel - afterCaching,
     batchSaving: afterCaching - afterBatch,
-    committedSaving: afterBatch - finalCost,
+    committedSaving: 0,
     finalCost,
   }
 }
