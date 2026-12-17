@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "shared", "tests", "api"],
+  "include": ["src", "shared", "tests", "api", "server"],
 }

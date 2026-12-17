@@ -1,4 +1,6 @@
 import { buildRequest, checkInput, parseReply } from '../shared/llm.js'
+import { quotaMessage } from '../shared/limits.js'
+import { checkQuota } from '../server/limits.js'
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
 const TIMEOUT_MS = 10_000
@@ -29,6 +31,13 @@ export default {
 
     const problem = checkInput(text)
     if (problem) return reply({ ok: false, message: problem }, 400)
+
+    // Cheap checks come first. This one costs a database call, so it comes last.
+    const quota = await checkQuota(request, 'extract')
+    if (quota !== 'ok') {
+      const status = quota === 'unavailable' ? 503 : 429
+      return reply({ ok: false, message: quotaMessage(quota) }, status)
+    }
 
     try {
       const upstream = await fetch(GROQ_URL, {

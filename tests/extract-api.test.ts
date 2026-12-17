@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import handler from '../api/extract'
+import { checkQuota } from '../server/limits'
+
+vi.mock('../server/limits', () => ({ checkQuota: vi.fn() }))
 
 const SECRET = 'test-secret-key'
 
@@ -15,6 +18,7 @@ function aiAnswer(content: string, status = 200) {
 }
 
 beforeEach(() => {
+  vi.mocked(checkQuota).mockResolvedValue('ok')
   vi.stubEnv('GROQ_API_KEY', SECRET)
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
@@ -84,5 +88,40 @@ describe('POST /api/extract', () => {
     const response = await handler.fetch(post({ text: 'a support bot' }))
 
     expect(response.status).toBe(502)
+  })
+
+  it('blocks a visitor over the limit before calling the AI', async () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.mocked(checkQuota).mockResolvedValue('visitor-limit')
+
+    const response = await handler.fetch(post({ text: 'a support bot' }))
+
+    expect(response.status).toBe(429)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('stops everyone when the site-wide daily cap is reached', async () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.mocked(checkQuota).mockResolvedValue('site-limit')
+
+    const response = await handler.fetch(post({ text: 'a support bot' }))
+    const body = await response.json()
+
+    expect(response.status).toBe(429)
+    expect(body.message).toContain('daily limit')
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('refuses to spend money when the counter is broken', async () => {
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.mocked(checkQuota).mockResolvedValue('unavailable')
+
+    const response = await handler.fetch(post({ text: 'a support bot' }))
+
+    expect(response.status).toBe(503)
+    expect(fetchSpy).not.toHaveBeenCalled()
   })
 })
